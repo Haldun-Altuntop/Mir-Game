@@ -19,6 +19,7 @@ namespace Mir.Player.State
         public Util.State attack3State;
 
         public bool IsFastFalling { get; set; }
+        public bool MustJump { get; set; }
         public bool IsSprinting { get; set; }
         public bool IsAttacking { get; set; }
         public bool IsMoving { get; set; }
@@ -59,9 +60,14 @@ namespace Mir.Player.State
                 else
                 {
                     SetState(idleState);
-                    // Ýleride zýplama animasyonu eklersek bu kýsýmda kontrol edilecek
                 }
 
+                return;
+            }
+
+            if (MustJump)
+            {
+                //SetState(jumpState); Bu satýr geçici olrak devre dýþý. Jump State içindeki time deðiþkenini güncellemediðinden animasyonun sonuna olaþýldýðý anlaþýlamýyor.
                 return;
             }
 

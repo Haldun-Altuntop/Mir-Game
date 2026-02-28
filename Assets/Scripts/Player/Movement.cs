@@ -1,5 +1,6 @@
 using Mir.Input;
 using Mir.Player.State;
+using System.Collections;
 using UnityEngine;
 
 namespace Mir.Player
@@ -61,7 +62,7 @@ namespace Mir.Player
             GameEventsManager.Instance.onPlayerDeath += DisableInputEvents;
         }
 
-        private void Update()
+        private void FixedUpdate()
         {
             HandleIsGrounded();
             HandleMovement();
@@ -214,11 +215,22 @@ namespace Mir.Player
                 jumpRequested = false;
             }
 
+            stateMachine.MustJump = mustJump;
+
             if (mustJump && isGrounded)
             {
-                rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                //StartCoroutine(Jump());
+                /*TEMPORARY*/ rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 mustJump = false;
             }
+        }
+
+        private IEnumerator Jump()
+        {
+            yield return new WaitForSeconds(stateMachine.jumpState.clip.length / 2);
+
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+            stateMachine.MustJump = mustJump; // Bu satýr, akýþý state machine içine gönderebilmek için gereklidir.
         }
 
         private void InitializeComponents()
