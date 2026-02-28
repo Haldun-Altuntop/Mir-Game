@@ -29,7 +29,8 @@ namespace Mir.Background
                 layer.transform.position = newLayerPos;
 
                 Vector2 newLayerSize = layer.spriteRenderer.size;
-                newLayerSize.x += layerSpeed * Time.fixedDeltaTime;
+                newLayerSize.x -= layerSpeed * Time.fixedDeltaTime;
+                newLayerSize.x += camSpeed * Time.fixedDeltaTime;
 
                 layer.spriteRenderer.size = newLayerSize;
             }
